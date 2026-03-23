@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campaign Planner</title><style>
+:root{
+  --card:#fffaf3; --ink:#2e2925; --accent:#8b3a32; --blue:#355f8e; --green:#557c57;
+  --border:#e2d5bf; --shadow:0 10px 26px rgba(59,40,12,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fcf8f1,#f2e7d5);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1,h2,h3{margin:0 0 12px}
+.sub{opacity:.95;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d8c9b5;border-radius:14px;background:#fff}
+textarea{min-height:92px;resize:vertical}
+button{border:none;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#e9dcc9;color:#4f3920}
+.success{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#efe0b8;color:#6c4d11;font-weight:700;font-size:13px}
+.small{font-size:13px;color:#74695f}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--border);padding:12px;border-radius:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{text-decoration:none;color:inherit}
+@media (max-width: 900px){.grid,.cols2,.cols3,.kpi{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><section class="hero"><span class="badge">App 3</span><h1>Campaign Planner</h1><p class="sub">Lập content matrix 3 ngày – 3 nền tảng cho một chiến dịch.</p></section><div class="grid"><div class="card"><label>Tên chiến dịch</label><input id="camp" value="DIFF 2026 – Đêm pháo hoa, ngày trải nghiệm"><div class="cols3"><div><label>Ngày 1 · TikTok</label><textarea id="d1">POV từ góc nhìn quả pháo hoa trên sông Hàn.</textarea></div><div><label>Ngày 2 · Instagram</label><textarea id="d2">Story hậu trường, cận cảnh nghệ nhân, panorama hoàng hôn.</textarea></div><div><label>Ngày 3 · Facebook</label><textarea id="d3">Bài dài kể câu chuyện trải nghiệm và CTA đặt vé.</textarea></div></div><div class="cols2"><div><label>Hashtag</label><input id="tag" value="#DIFF2026Experience"></div><div><label>Thông điệp</label><input id="msg" value="Đêm pháo hoa, ngày trải nghiệm"></div></div><div class="row"><button class="primary" id="gen">Xuất matrix</button></div></div><div class="card"><h2>Matrix</h2><textarea id="out" style="min-height:360px"></textarea></div></div></div><script>
+function build(){
+ out.value=["CHIẾN DỊCH: "+camp.value,"THÔNG ĐIỆP: "+msg.value,"HASHTAG: "+tag.value,"","NGÀY 1 · TIKTOK",d1.value,"","NGÀY 2 · INSTAGRAM",d2.value,"","NGÀY 3 · FACEBOOK",d3.value].join("\n");
+}
+gen.onclick=build; document.addEventListener('input', build); build();
+</script></body></html>

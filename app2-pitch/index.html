@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elevator Pitch</title><style>
+:root{
+  --card:#fffaf3; --ink:#2e2925; --accent:#8b3a32; --blue:#355f8e; --green:#557c57;
+  --border:#e2d5bf; --shadow:0 10px 26px rgba(59,40,12,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fcf8f1,#f2e7d5);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1,h2,h3{margin:0 0 12px}
+.sub{opacity:.95;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d8c9b5;border-radius:14px;background:#fff}
+textarea{min-height:92px;resize:vertical}
+button{border:none;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#e9dcc9;color:#4f3920}
+.success{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#efe0b8;color:#6c4d11;font-weight:700;font-size:13px}
+.small{font-size:13px;color:#74695f}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--border);padding:12px;border-radius:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{text-decoration:none;color:inherit}
+@media (max-width: 900px){.grid,.cols2,.cols3,.kpi{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><section class="hero"><span class="badge">App 2</span><h1>Elevator Pitch 60 giây</h1><p class="sub">Tạo pitch theo Hook – Story – Offer – CTA và luyện nói trong 60 giây.</p></section><div class="grid"><div class="card"><label>Hook</label><textarea id="hook">200 năm trước, đúng nơi bạn đang đứng, vua Minh Mạng từng mở một đêm yến tiệc huyền ảo.</textarea><label>Story</label><textarea id="story">Bạn sẽ khoác áo dài cung đình, bước qua Ngọ Môn, khám phá bí ẩn ánh sáng và sống trong lịch sử 90 phút.</textarea><label>Offer</label><textarea id="offer">Đây không chỉ là tour tham quan mà là trải nghiệm nhập vai mang về sắc phong mang tên bạn.</textarea><label>CTA</label><textarea id="cta">Đêm nay, 7 giờ tối, Ngọ Môn. Chỉ 20 suất. Ai muốn nhận lời triệu hồi?</textarea><div class="row"><button class="primary" id="previewBtn">Ghép pitch</button><button class="secondary" id="startBtn">Bắt đầu 60s</button><button class="success" id="stopBtn">Dừng</button></div><div class="kpi" style="margin-top:12px"><div class="box"><strong id="sec">60</strong><div class="small">Giây còn lại</div></div><div class="box"><strong id="wc">0</strong><div class="small">Số từ</div></div><div class="box"><strong id="grade">80/100</strong><div class="small">Điểm nhanh</div></div></div></div><div class="card"><h2>Preview</h2><textarea id="preview" style="min-height:260px"></textarea></div></div></div><script>
+let timer=null,left=60;
+function build(){
+  const txt="[HOOK]\n"+hook.value+"\n\n[STORY]\n"+story.value+"\n\n[OFFER]\n"+offer.value+"\n\n[CTA]\n"+cta.value;
+  preview.value=txt; wc.textContent=txt.trim().split(/\s+/).filter(Boolean).length;
+}
+previewBtn.onclick=build; document.addEventListener('input', build);
+startBtn.onclick=()=>{clearInterval(timer); left=60; sec.textContent=left; timer=setInterval(()=>{left--; sec.textContent=left; if(left<=0) clearInterval(timer);},1000);};
+stopBtn.onclick=()=>clearInterval(timer); build();
+</script></body></html>

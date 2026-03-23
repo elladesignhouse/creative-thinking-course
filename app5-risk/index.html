@@ -1,0 +1,53 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk Manager</title><style>
+:root{
+  --card:#fffaf3; --ink:#2e2925; --accent:#8b3a32; --blue:#355f8e; --green:#557c57;
+  --border:#e2d5bf; --shadow:0 10px 26px rgba(59,40,12,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fcf8f1,#f2e7d5);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1,h2,h3{margin:0 0 12px}
+.sub{opacity:.95;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d8c9b5;border-radius:14px;background:#fff}
+textarea{min-height:92px;resize:vertical}
+button{border:none;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#e9dcc9;color:#4f3920}
+.success{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#efe0b8;color:#6c4d11;font-weight:700;font-size:13px}
+.small{font-size:13px;color:#74695f}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--border);padding:12px;border-radius:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{text-decoration:none;color:inherit}
+@media (max-width: 900px){.grid,.cols2,.cols3,.kpi{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><section class="hero"><span class="badge">App 5</span><h1>Risk Manager</h1><p class="sub">Nhập rủi ro, phân loại và xuất risk sheet.</p></section><div class="grid"><div class="card"><div class="cols2"><div><label>Rủi ro</label><input id="riskName" placeholder="Ví dụ: Mưa lớn đột ngột"></div><div><label>Nhóm</label><select id="group"><option>An toàn</option><option>Vận hành</option><option>Truyền thông</option><option>Tài chính</option></select></div></div><div class="cols3"><div><label>Xác suất</label><select id="prob"><option value="1">Thấp</option><option value="2">Trung bình</option><option value="3">Cao</option></select></div><div><label>Tác động</label><select id="impact"><option value="1">Nhẹ</option><option value="2">Trung bình</option><option value="3">Nghiêm trọng</option></select></div><div><label>Plan B</label><input id="plan" placeholder="Ví dụ: Chuyển vào không gian có mái"></div></div><div class="row"><button class="primary" id="addBtn">+ Thêm</button><button class="secondary" id="sampleBtn">Nạp mẫu</button></div><div id="list" class="list" style="margin-top:12px"></div></div><div class="card"><h2>Risk sheet</h2><textarea id="out" style="min-height:360px"></textarea><div class="row"><button class="success" id="exportBtn">Xuất</button></div></div></div></div><script>
+let risks=[];
+const samples=[
+  {name:'Mưa lớn đột ngột', group:'Vận hành', prob:3, impact:3, plan:'Chuyển vào không gian có mái'},
+  {name:'Hỏng hệ thống ánh sáng', group:'Vận hành', prob:2, impact:3, plan:'Dùng phương án đèn lồng truyền thống'},
+  {name:'Khách bị trượt ngã', group:'An toàn', prob:2, impact:3, plan:'Đặt biển báo, nhân viên hướng dẫn'}
+];
+function render(){
+  list.innerHTML=risks.map(function(r){ return '<div class="item"><strong>'+r.name+'</strong><br><span class="small">'+r.group+' · Xác suất '+r.prob+' · Tác động '+r.impact+'</span><br><span class="small">Plan B: '+r.plan+'</span></div>'; }).join('');
+}
+addBtn.onclick=function(){
+  if(!riskName.value.trim()) return;
+  risks.push({name:riskName.value, group:group.value, prob:+prob.value, impact:+impact.value, plan:plan.value});
+  riskName.value=''; plan.value=''; render();
+};
+sampleBtn.onclick=function(){ risks=samples.slice(); render(); };
+exportBtn.onclick=function(){
+  out.value=risks.map(function(r,i){ return (i+1)+'. '+r.name+'\n- Nhóm: '+r.group+'\n- Xác suất: '+r.prob+'\n- Tác động: '+r.impact+'\n- Plan B: '+r.plan; }).join('\n\n');
+};
+sampleBtn.onclick();
+</script></body></html>

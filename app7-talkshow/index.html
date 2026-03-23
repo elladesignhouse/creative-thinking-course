@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Talkshow Builder</title><style>
+:root{
+  --card:#fffaf3; --ink:#2e2925; --accent:#8b3a32; --blue:#355f8e; --green:#557c57;
+  --border:#e2d5bf; --shadow:0 10px 26px rgba(59,40,12,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fcf8f1,#f2e7d5);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1,h2,h3{margin:0 0 12px}
+.sub{opacity:.95;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d8c9b5;border-radius:14px;background:#fff}
+textarea{min-height:92px;resize:vertical}
+button{border:none;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#e9dcc9;color:#4f3920}
+.success{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#efe0b8;color:#6c4d11;font-weight:700;font-size:13px}
+.small{font-size:13px;color:#74695f}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--border);padding:12px;border-radius:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{text-decoration:none;color:inherit}
+@media (max-width: 900px){.grid,.cols2,.cols3,.kpi{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><section class="hero"><span class="badge">App 7</span><h1>Talkshow Builder</h1><p class="sub">Xây outline 15 phút cho talkshow “Bạn đã thực sự trải nghiệm Huế chưa?”.</p></section><div class="grid"><div class="card"><div class="cols3"><div><label>Host</label><input id="host" value="MC Minh Anh"></div><div><label>Guest</label><input id="guest" value="Chuyên gia trải nghiệm Huế"></div><div><label>Chủ đề</label><input id="topic" value="Bạn đã thực sự trải nghiệm Huế chưa?"></div></div><label>Câu hỏi mở</label><textarea id="q1">Khoảnh khắc đáng nhớ nhất của anh tại Huế là gì?
+Nếu thiết kế lại một trải nghiệm cho Gen Z, anh bắt đầu từ đâu?
+Một trải nghiệm Huế lý tưởng nên chạm vào cảm xúc nào?</textarea><label>Câu hỏi phản biện</label><textarea id="q2">Tại sao nhiều người nghĩ Huế buồn?
+Có phải chính ngành du lịch đang làm trải nghiệm trở nên nông?
+Nếu mọi nơi đều làm show ánh sáng thì điều gì sẽ xảy ra?</textarea><div class="row"><button class="primary" id="buildBtn">Xuất outline</button></div></div><div class="card"><h2>Outline</h2><textarea id="out" style="min-height:360px"></textarea></div></div></div><script>
+function build(){
+  out.value=["TALKSHOW: "+topic.value,"Host: "+host.value,"Guest: "+guest.value,"","Cấu trúc 15 phút","- 0–2 phút: Opening Hook","- 2–5 phút: Warm-up story","- 5–8 phút: Deep dive","- 8–10 phút: Perspective shift","- 10–12 phút: Audience interaction","- 12–15 phút: Closing + CTA","","Câu hỏi mở",q1.value,"","Câu hỏi phản biện",q2.value].join("\n");
+}
+buildBtn.onclick=build; document.addEventListener('input', build); build();
+</script></body></html>

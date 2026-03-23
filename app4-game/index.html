@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sắc phong thất lạc – Tour săn di sản Huế</title>
+<style>
+:root{--bg:#f7f1e6;--card:#fffaf2;--ink:#2d2a26;--gold:#c89b3c;--red:#a94132;--blue:#325d8a;--green:#4e7a4f;--shadow:0 12px 30px rgba(40,28,10,.12);--radius:22px}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbf7ef,#f3eadb 60%,#efe4d2);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}.hero{background:linear-gradient(135deg,rgba(169,65,50,.96),rgba(50,93,138,.94));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1{margin:0 0 10px;font-size:clamp(28px,5vw,44px);line-height:1.05}.subtitle{max-width:760px;font-size:18px;opacity:.96}
+.grid{display:grid;gap:18px;margin-top:20px;grid-template-columns:1.1fr .9fr}.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid rgba(80,50,10,.08)}
+.section-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:22px}.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#f2e2ba;color:#6b4d12}
+input,button{font:inherit} input[type="text"]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #d9c9aa;background:#fff;margin:8px 0 12px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap} button{border:none;border-radius:14px;padding:12px 18px;cursor:pointer;font-weight:700;transition:.2s}
+.primary{background:var(--red);color:#fff}.secondary{background:#eadfcb;color:#50371d}.success{background:var(--green);color:#fff}.disabled{opacity:.5;pointer-events:none}
+.progress{height:14px;background:#e9dcc7;border-radius:999px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),#e7c772)}
+.station{display:none;margin-top:18px}.station.active{display:block}
+.scene{padding:16px;border-radius:20px;color:#fff;margin-bottom:12px;min-height:180px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.55))}
+.scene .label{position:relative;z-index:1;font-size:24px;font-weight:800}
+.question{font-size:20px;font-weight:800;margin:8px 0 12px}.options{display:grid;gap:10px}
+.option{padding:14px 16px;border:1px solid #d8ccb7;border-radius:14px;background:#fff;cursor:pointer}
+.option.correct{background:#e5f4e5;border-color:#4e7a4f}.option.wrong{background:#fde7e3;border-color:#a94132}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:14px;display:none;background:#f4ecdf}
+.scan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.dragon{aspect-ratio:1/1;border-radius:18px;border:2px solid #d8ccb7;background:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;cursor:pointer}
+.dragon.active{border-color:#c89b3c;box-shadow:0 0 0 4px rgba(200,155,60,.15)}
+.piece-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.piece{border:2px dashed #c9b9a1;border-radius:16px;min-height:100px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px;text-align:center}
+.tray{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tile{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #d8ccb7;cursor:grab;user-select:none}
+.certificate{margin-top:18px;background:linear-gradient(180deg,rgba(251,245,223,.98),rgba(246,230,187,.98));border:8px solid #c89b3c;border-radius:24px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.cert-title{font-family:Georgia,serif;font-size:34px;color:#7a4b16;margin:0}.cert-name{font-size:30px;font-weight:800;color:#a94132;margin:10px 0}.small{font-size:14px;opacity:.8}.hidden{display:none !important}.steps li{margin:8px 0}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.scan-grid,.piece-board{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="pill">🎮 Prototype web app cho sinh viên chơi online</div>
+<h1>Sắc phong thất lạc</h1>
+<div class="subtitle">Một trò chơi săn di sản lấy cảm hứng từ Đại Nội Huế. Người chơi đi qua 3 trạm: Ngọ Môn, Điện Thái Hòa, Vườn Cơ Hạ để tìm 3 mảnh sắc phong và nhận sắc phong mang tên mình.</div>
+</section>
+
+<div class="grid">
+<div class="card">
+<h2 class="section-title">🧭 Bắt đầu hành trình</h2>
+<label for="playerName">Tên người chơi / nhóm:</label>
+<input id="playerName" type="text" placeholder="Ví dụ: Nhóm Trải Nghiệm Huế" />
+<div class="btn-row">
+<button class="primary" id="startBtn">Bắt đầu chơi</button>
+<button class="secondary" id="resetBtn">Chơi lại từ đầu</button>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div id="station1" class="station">
+<div class="scene" style="background:linear-gradient(135deg,#325d8a,#8b5a2b)"><div class="label">Trạm 1 · Ngọ Môn</div></div>
+<div class="question">Giải câu đố đầu tiên: Ngọ Môn nổi tiếng với chi tiết nào dưới đây?</div>
+<div class="options" id="q1">
+<div class="option" data-correct="false">Là cây cầu đá bắc qua sông Hương</div>
+<div class="option" data-correct="true">Là cổng chính phía nam của Hoàng thành Huế</div>
+<div class="option" data-correct="false">Là ngọn tháp canh ngoài biển Thuận An</div>
+</div>
+<div class="feedback" id="f1"></div>
+<div class="btn-row"><button class="success disabled" id="to2">Nhận mảnh 1 và sang trạm 2</button></div>
+</div>
+
+<div id="station2" class="station">
+<div class="scene" style="background:linear-gradient(135deg,#57341f,#912b21)"><div class="label">Trạm 2 · Điện Thái Hòa</div></div>
+<div class="question">Mô phỏng AR: hãy chạm đúng biểu tượng rồng để mở mảnh sắc phong thứ hai.</div>
+<div class="scan-grid">
+<div class="dragon" data-dragon="false">🪷</div><div class="dragon" data-dragon="false">☁️</div><div class="dragon" data-dragon="true">🐉</div>
+<div class="dragon" data-dragon="false">🌙</div><div class="dragon" data-dragon="false">🏮</div><div class="dragon" data-dragon="false">📜</div>
+</div>
+<div class="feedback" id="f2"></div>
+<div class="btn-row"><button class="success disabled" id="to3">Nhận mảnh 2 và sang trạm 3</button></div>
+</div>
+
+<div id="station3" class="station">
+<div class="scene" style="background:linear-gradient(135deg,#4e7a4f,#89a85d)"><div class="label">Trạm 3 · Vườn Cơ Hạ</div></div>
+<div class="question">Ghép đúng 3 mảnh theo thứ tự hành trình.</div>
+<div class="piece-board">
+<div class="piece" data-slot="1">Ô 1</div><div class="piece" data-slot="2">Ô 2</div><div class="piece" data-slot="3">Ô 3</div>
+</div>
+<div class="tray" id="tray">
+<div class="tile" draggable="true" data-id="2">Mảnh 2 · Rồng điện</div>
+<div class="tile" draggable="true" data-id="3">Mảnh 3 · Vườn Cơ Hạ</div>
+<div class="tile" draggable="true" data-id="1">Mảnh 1 · Ngọ Môn</div>
+</div>
+<div class="feedback" id="f3"></div>
+<div class="btn-row"><button class="success disabled" id="finishBtn">Hoàn tất trò chơi</button></div>
+</div>
+
+<div id="result" class="hidden">
+<div class="certificate">
+<p class="cert-title">Sắc phong danh dự</p>
+<p class="small">Chứng nhận người hoàn thành hành trình săn di sản Huế</p>
+<div class="cert-name" id="certName">Tên người chơi</div>
+<p>Bạn đã thu thập đủ <strong>3 mảnh sắc phong</strong> và hoàn thành thử thách tại Ngọ Môn, Điện Thái Hòa và Vườn Cơ Hạ.</p>
+<p><strong>Danh xưng:</strong> Sứ giả Di sản Huế</p>
+<p class="small">Phiên bản prototype dùng cho lớp học / demo ý tưởng gamification.</p>
+</div>
+<div class="btn-row" style="margin-top:14px"><button class="primary" onclick="window.print()">Lưu / in sắc phong</button></div>
+</div>
+</div>
+
+<div class="card">
+<h2 class="section-title">📌 Cách dùng trong lớp</h2>
+<ol class="steps">
+<li>Mở file <strong>index.html</strong> trên máy tính hoặc điện thoại.</li>
+<li>Cho sinh viên chơi cá nhân hoặc theo nhóm 2–4 người.</li>
+<li>Dùng prototype này để minh hoạ logic gamification: <strong>Goal → Rules → Feedback → Reward</strong>.</li>
+<li>Có thể nâng cấp thành web app thật với bảng điểm, âm thanh, ảnh địa danh thật, QR code và backend lưu kết quả.</li>
+</ol>
+<h2 class="section-title" style="margin-top:18px">✨ Tính năng có sẵn</h2>
+<ul class="steps">
+<li>Giao diện tiếng Việt, dùng được trên điện thoại.</li>
+<li>3 trạm theo đúng đề bài.</li>
+<li>Mô phỏng quét AR bằng thao tác chạm.</li>
+<li>Tạo sắc phong mang tên người chơi ở cuối game.</li>
+</ul>
+</div>
+</div></div>
+
+<script>
+const playerName=document.getElementById('playerName'),startBtn=document.getElementById('startBtn'),resetBtn=document.getElementById('resetBtn'),bar=document.getElementById('bar');
+const station1=document.getElementById('station1'),station2=document.getElementById('station2'),station3=document.getElementById('station3'),result=document.getElementById('result');
+const to2=document.getElementById('to2'),to3=document.getElementById('to3'),finishBtn=document.getElementById('finishBtn');
+function setProgress(n){bar.style.width=n+'%'}
+function resetGame(){
+station1.classList.remove('active');station2.classList.remove('active');station3.classList.remove('active');result.classList.add('hidden');setProgress(0);
+document.querySelectorAll('.option').forEach(o=>{o.classList.remove('correct','wrong');o.style.pointerEvents='auto'});
+document.querySelectorAll('.feedback').forEach(f=>{f.style.display='none';f.textContent=''});
+document.querySelectorAll('.dragon').forEach(d=>d.classList.remove('active'));
+to2.classList.add('disabled');to3.classList.add('disabled');finishBtn.classList.add('disabled');
+document.querySelectorAll('.piece').forEach((slot,i)=>{slot.textContent='Ô '+(i+1);slot.dataset.filled=''});
+document.getElementById('tray').innerHTML='<div class="tile" draggable="true" data-id="2">Mảnh 2 · Rồng điện</div><div class="tile" draggable="true" data-id="3">Mảnh 3 · Vườn Cơ Hạ</div><div class="tile" draggable="true" data-id="1">Mảnh 1 · Ngọ Môn</div>';
+bindDrag();
+}
+startBtn.addEventListener('click',()=>{if(!playerName.value.trim()){alert('Bạn hãy nhập tên người chơi hoặc tên nhóm trước nhé.');return;} resetGame(); station1.classList.add('active'); setProgress(10);});
+resetBtn.addEventListener('click',resetGame);
+document.querySelectorAll('#q1 .option').forEach(opt=>opt.addEventListener('click',()=>{
+const correct=opt.dataset.correct==='true'; document.querySelectorAll('#q1 .option').forEach(o=>o.style.pointerEvents='none');
+const f1=document.getElementById('f1'); f1.style.display='block';
+if(correct){opt.classList.add('correct');f1.innerHTML='✅ Chính xác. Bạn nhận được <strong>Mảnh 1 · Ngọ Môn</strong>.';to2.classList.remove('disabled');setProgress(35);}
+else{opt.classList.add('wrong');f1.innerHTML='❌ Chưa đúng. Bạn có thể bấm <strong>Chơi lại từ đầu</strong> để thử lại.';}
+}));
+to2.addEventListener('click',()=>{station1.classList.remove('active');station2.classList.add('active');setProgress(45);});
+document.querySelectorAll('.dragon').forEach(dragon=>dragon.addEventListener('click',()=>{
+const right=dragon.dataset.dragon==='true',f2=document.getElementById('f2');f2.style.display='block';
+if(right){document.querySelectorAll('.dragon').forEach(d=>d.classList.remove('active'));dragon.classList.add('active');f2.innerHTML='🐉 Bạn đã quét đúng biểu tượng rồng. Nhận <strong>Mảnh 2 · Rồng điện</strong>.';to3.classList.remove('disabled');setProgress(70);}
+else{f2.innerHTML='Hình này chưa mở được manh mối. Hãy thử biểu tượng khác.';}
+}));
+to3.addEventListener('click',()=>{station2.classList.remove('active');station3.classList.add('active');setProgress(80);});
+function bindDrag(){document.querySelectorAll('.tile').forEach(tile=>tile.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',tile.dataset.id+'|'+tile.textContent)));}
+bindDrag();
+document.querySelectorAll('.piece').forEach(slot=>{slot.addEventListener('dragover',e=>e.preventDefault());slot.addEventListener('drop',e=>{e.preventDefault();const data=e.dataTransfer.getData('text/plain'); if(!data) return; const parts=data.split('|'); slot.textContent=parts[1]; slot.dataset.filled=parts[0]; checkAssembly();});});
+function checkAssembly(){
+const s1=document.querySelector('.piece[data-slot="1"]').dataset.filled,s2=document.querySelector('.piece[data-slot="2"]').dataset.filled,s3=document.querySelector('.piece[data-slot="3"]').dataset.filled,f3=document.getElementById('f3');
+if(s1&&s2&&s3){f3.style.display='block'; if(s1==='1'&&s2==='2'&&s3==='3'){f3.innerHTML='🎉 Ghép đúng rồi. Bạn đã hoàn thành 3 trạm của hành trình.';finishBtn.classList.remove('disabled');setProgress(100);} else {f3.innerHTML='🔁 Thứ tự chưa đúng. Hãy sắp xếp theo lộ trình: Ngọ Môn → Điện Thái Hòa → Vườn Cơ Hạ.';}}
+}
+finishBtn.addEventListener('click',()=>{station3.classList.remove('active');result.classList.remove('hidden');document.getElementById('certName').textContent=playerName.value.trim();});
+resetGame();
+</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journey Builder</title><style>
+:root{
+  --card:#fffaf3; --ink:#2e2925; --accent:#8b3a32; --blue:#355f8e; --green:#557c57;
+  --border:#e2d5bf; --shadow:0 10px 26px rgba(59,40,12,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fcf8f1,#f2e7d5);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+h1,h2,h3{margin:0 0 12px}
+.sub{opacity:.95;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d8c9b5;border-radius:14px;background:#fff}
+textarea{min-height:92px;resize:vertical}
+button{border:none;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#e9dcc9;color:#4f3920}
+.success{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#efe0b8;color:#6c4d11;font-weight:700;font-size:13px}
+.small{font-size:13px;color:#74695f}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--border);padding:12px;border-radius:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{text-decoration:none;color:inherit}
+@media (max-width: 900px){.grid,.cols2,.cols3,.kpi{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><section class="hero"><span class="badge">App 1</span><h1>Journey Builder</h1><p class="sub">Điền nhanh concept note và customer journey map.</p></section><div class="grid"><div class="card"><div class="cols2"><div><label>Tên concept</label><input id="concept" value="Huyền Dạ Hoàng Cung"></div><div><label>Địa điểm</label><input id="location" value="Đại Nội Huế"></div></div><div class="cols2"><div><label>Khách mục tiêu</label><input id="audience" value="Gen Z 18–28 tuổi"></div><div><label>Moment WOW</label><input id="wow" value="Mapping tái hiện đêm yến tiệc"></div></div><label>Điểm chạm 1</label><textarea id="s1">Ngọ Môn – lời triệu hồi, nhận trang phục, nghe dẫn nhập.</textarea><label>Điểm chạm 2</label><textarea id="s2">Điện Thái Hòa – giải mã cột rồng, làm nhiệm vụ nhóm.</textarea><label>Điểm chạm 3</label><textarea id="s3">Vườn Cơ Hạ – viết thư pháp, nhận sắc phong kỷ niệm.</textarea><div class="row"><button class="primary" id="make">Tạo customer journey map</button></div></div><div class="card"><h2>Kết quả</h2><textarea id="out" style="min-height:360px"></textarea></div></div></div><script>
+function build(){
+  out.value = ["CONCEPT NOTE","Tên concept: "+concept.value,"Địa điểm: "+location.value,"Khách mục tiêu: "+audience.value,"Moment WOW: "+wow.value,"","CUSTOMER JOURNEY MAP","1. "+s1.value,"2. "+s2.value,"3. "+s3.value].join("\n");
+}
+make.onclick=build; document.addEventListener('input', build); build();
+</script></body></html>
